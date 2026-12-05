@@ -44,11 +44,6 @@ Deno.serve(async req => {
       return reply({error:"REFRESH_REQUIRED"},409);
     if(body.action==="redeem" && (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(body.request_id)))
       return reply({error:"INVALID_REQUEST"},400);
-    if(body.action==="redeem"){
-      const code=Deno.env.get("STAMP_DESK_CODE");
-      if(!code) return reply({message:"服務台尚未開放核銷。"},503);
-      if(body.desk_code!==code) return reply({message:"服務台核銷碼不正確。"},403);
-    }
     const url = Deno.env.get("SUPABASE_URL");
     const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     if (!url || !key) return reply({error:"SERVER_NOT_READY"},503);
